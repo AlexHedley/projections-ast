@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AST change review</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ast-projections-theme");
+        const theme = saved === "dark" || saved === "light" ? saved :
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    })();
+  </script>
   <style>/* VIEWER_CSS */</style>
 </head>
 <body>
@@ -11,6 +21,10 @@
     <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span>AST <strong>projections</strong></span></div>
     <span class="top-label">STRUCTURAL CHANGE REVIEW</span>
     <span class="local-badge"><span aria-hidden="true">●</span> Offline report</span>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-label">Dark</span>
+    </button>
   </header>
   <main>
     <section class="intro">

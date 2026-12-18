@@ -1,5 +1,30 @@
 (() => {
   "use strict";
+  const themeKey = "ast-projections-theme";
+  const themeToggle = document.getElementById("theme-toggle");
+  const storedTheme = (() => {
+    try { return localStorage.getItem(themeKey); } catch (_) { return null; }
+  })();
+  const initialTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme :
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const setTheme = (theme, persist = true) => {
+    document.documentElement.dataset.theme = theme;
+    if (persist) {
+      try { localStorage.setItem(themeKey, theme); } catch (_) {}
+    }
+    if (themeToggle) {
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      themeToggle.querySelector(".theme-icon").textContent = dark ? "☀" : "◐";
+      themeToggle.querySelector(".theme-label").textContent = dark ? "Light" : "Dark";
+    }
+  };
+  setTheme(initialTheme, false);
+  themeToggle?.addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
   const data = JSON.parse(document.getElementById("comparison-data").textContent);
   const canvas = document.getElementById("canvas");
   const modes = [...document.querySelectorAll(".mode")];

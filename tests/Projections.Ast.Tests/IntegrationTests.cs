@@ -34,6 +34,9 @@ public sealed class IntegrationTests : IDisposable
         Assert.Contains("data-mode=\"side\"", html);
         Assert.Contains("data-mode=\"animated\"", html);
         Assert.Contains("data-mode=\"swipe\"", html);
+        Assert.Contains("id=\"theme-toggle\"", html);
+        Assert.Contains("ast-projections-theme", html);
+        Assert.Contains(":root[data-theme=\"dark\"]", html);
         Assert.Contains("implementation-changed", html);
         Assert.Equal(2, Program.Main(["compare", before, after, "--fail-on", "typo"]));
         File.WriteAllText(before, """{"version":1,"files":null,"defines":[]}""");
