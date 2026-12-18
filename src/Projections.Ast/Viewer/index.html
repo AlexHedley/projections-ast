@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AST change review</title>
+  <style>/* VIEWER_CSS */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span>AST <strong>projections</strong></span></div>
+    <span class="top-label">STRUCTURAL CHANGE REVIEW</span>
+    <span class="local-badge"><span aria-hidden="true">●</span> Offline report</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">C# / ROSLYN <span> / </span> COMPARISON</p>
+        <h1>See what changed<span class="heading-dot">.</span></h1>
+        <p class="lede">A structural view of your code, before and after.</p>
+      </div>
+      <div class="intro-note"><span class="note-icon" aria-hidden="true">◇</span><div><strong>Review signal, not a guarantee</strong><br>Changes need tests and human review.</div></div>
+    </section>
+    <section class="summary" aria-label="Review findings">
+      <div class="metric risk"><span class="metric-icon" aria-hidden="true">!</span><div><strong id="risk-count">0</strong><span>Contract risks</span></div></div>
+      <div class="metric review"><span class="metric-icon" aria-hidden="true">↗</span><div><strong id="review-count">0</strong><span>Need review</span></div></div>
+      <div class="metric info"><span class="metric-icon" aria-hidden="true">+</span><div><strong id="info-count">0</strong><span>Informational</span></div></div>
+      <div class="summary-explain">Declarations matched by file and identity.<br><span>Moves can appear as removals and additions.</span></div>
+    </section>
+    <section class="workspace" aria-label="Change visualization">
+      <div class="toolbar">
+        <div><p class="section-kicker">COMPARISON VIEW</p><h2>Explore changes</h2></div>
+        <div class="modes" role="group" aria-label="Comparison mode">
+          <button type="button" class="mode active" data-mode="diff" aria-pressed="true"><span aria-hidden="true">◫</span> Diff</button>
+          <button type="button" class="mode" data-mode="side"><span aria-hidden="true">▥</span> Side by side</button>
+          <button type="button" class="mode" data-mode="animated"><span aria-hidden="true">▷</span> Animated</button>
+          <button type="button" class="mode" data-mode="swipe"><span aria-hidden="true">◩</span> Swipe</button>
+        </div>
+      </div>
+      <div class="view-head"><div><span class="live-dot" aria-hidden="true"></span><strong id="view-title">Unified diff</strong><span id="view-description">All changes in one view</span></div><div class="legend"><span><i class="legend-dot added"></i>Added</span><span><i class="legend-dot changed"></i>Changed</span><span><i class="legend-dot removed"></i>Removed</span></div></div>
+      <div id="animation-controls" class="controls" hidden>
+        <button id="back" class="control-button" type="button" aria-label="Previous step">‹</button>
+        <button id="play" class="control-button play" type="button">▶ Play</button>
+        <button id="next" class="control-button" type="button" aria-label="Next step">›</button>
+        <input id="timeline" type="range" min="0" value="0" aria-label="Animation step">
+        <span id="step-label" class="step-label" aria-live="polite"></span>
+      </div>
+      <p id="step-description" class="step-description" hidden></p>
+      <div id="swipe-controls" class="controls" hidden>
+        <label for="swipe-range">Before</label>
+        <input id="swipe-range" type="range" min="0" max="100" value="50" aria-label="Swipe comparison position">
+        <label for="swipe-range">After</label>
+        <span id="swipe-label" class="step-label">50%</span>
+      </div>
+      <div id="canvas" class="canvas"></div>
+    </section>
+    <footer>AST PROJECTIONS <span>•</span> Syntax-only analysis. Builds, tests, and API compatibility checks remain necessary.</footer>
+  </main>
+  <script id="comparison-data" type="application/json">/* VIEWER_DATA */</script>
+  <script>/* VIEWER_JS */</script>
+</body>
+</html>

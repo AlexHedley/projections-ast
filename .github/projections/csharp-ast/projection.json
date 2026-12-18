@@ -1,0 +1,25 @@
+{
+  "id": "csharp-ast",
+  "title": "C# AST structure and implementations",
+  "extractor": {
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "src/Projections.Ast/Projections.Ast.csproj",
+      "--configuration",
+      "Release",
+      "--no-build",
+      "--",
+      "extract"
+    ],
+    "access": "files",
+    "sources": ["src/global.json", "src/Directory.Build.props", "src/Directory.Packages.props", "src/Projections.Ast"]
+  },
+  "renderer": "graph",
+  "execution": {
+    "determinism": "pure",
+    "scope": ["**/*.cs"],
+    "environment": ["DOTNET_ROOT", "HOME"]
+  }
+}

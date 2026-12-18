@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>projections-ast</ToolCommandName>
+    <PackageId>Projections.Ast</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>AlexHedley</Authors>
+    <Description>Review C# AST changes with snapshots, reports, and visualizations.</Description>
+    <RepositoryUrl>https://github.com/alexhedley/projections-ast</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Viewer/*" />
+  </ItemGroup>
+</Project>

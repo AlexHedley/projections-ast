@@ -1,0 +1,98 @@
+name: Publish .NET tool to NuGet
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate release version
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+            echo "Expected a release tag such as v0.1.0 or v0.2.0-preview.1." >&2
+            exit 1
+          fi
+          echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+      - name: Test
+        run: dotnet test Projections.Ast.slnx --configuration Release
+        working-directory: src
+      - name: Pack tool
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+        working-directory: src
+        run: >-
+          dotnet pack Projections.Ast/Projections.Ast.csproj
+          --configuration Release --output ../artifacts/packages
+          -p:Version="$PACKAGE_VERSION" -p:ContinuousIntegrationBuild=true
+      - name: Smoke test release package
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          dotnet tool install Projections.Ast --version "$PACKAGE_VERSION" --tool-path "$RUNNER_TEMP/ast-tool" --source "$GITHUB_WORKSPACE/artifacts/packages"
+          tool="$RUNNER_TEMP/ast-tool/projections-ast"
+          "$tool" snapshot docs/example/before "$RUNNER_TEMP/before.json"
+          "$tool" snapshot docs/example/after "$RUNNER_TEMP/after.json"
+          "$tool" compare "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --format html --output "$RUNNER_TEMP/review.html" --fail-on none
+          grep -q 'data-mode="swipe"' "$RUNNER_TEMP/review.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/packages
+      - name: Validate publisher configuration
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        shell: bash
+        run: |
+          if [ -z "$NUGET_USER" ]; then
+            echo "Set NUGET_USER to the NuGet.org account with the Trusted Publishing policy." >&2
+            exit 1
+          fi
+      - name: Authenticate with NuGet Trusted Publishing
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish tool
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          PACKAGE_VERSION: ${{ needs.package.outputs.version }}
+        shell: bash
+        run: |
+          dotnet nuget push "artifacts/packages/Projections.Ast.$PACKAGE_VERSION.nupkg" \
+            --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json

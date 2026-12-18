@@ -1,0 +1,88 @@
+name: C# AST review
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Projections.Ast.slnx --configuration Release
+        working-directory: src
+      - name: Pack and smoke test .NET tool
+        shell: bash
+        working-directory: src
+        run: |
+          dotnet pack Projections.Ast/Projections.Ast.csproj --configuration Release --output "$RUNNER_TEMP/ast-packages"
+          dotnet tool install Projections.Ast --tool-path "$RUNNER_TEMP/ast-tool" --source "$RUNNER_TEMP/ast-packages"
+          tool="$RUNNER_TEMP/ast-tool/projections-ast"
+          "$tool" snapshot ../docs/example/before "$RUNNER_TEMP/before.json"
+          "$tool" snapshot ../docs/example/after "$RUNNER_TEMP/after.json"
+          "$tool" compare "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --format html --output "$RUNNER_TEMP/review.html" --fail-on none
+          grep -q 'data-mode="swipe"' "$RUNNER_TEMP/review.html"
+
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out review tool
+        uses: actions/checkout@v4
+        with:
+          path: tool
+          persist-credentials: false
+      - name: Check out base sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+      - name: Check out head sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build review tool
+        working-directory: tool/src
+        run: dotnet build Projections.Ast/Projections.Ast.csproj --configuration Release
+      - name: Compare AST snapshots
+        shell: bash
+        run: |
+          tool=tool/src/Projections.Ast/bin/Release/net10.0/Projections.Ast.dll
+          dotnet "$tool" snapshot before before.json
+          dotnet "$tool" snapshot after after.json
+          dotnet "$tool" compare before.json after.json --format svg --output review.svg --fail-on none
+          dotnet "$tool" compare before.json after.json --format html --output review.html --fail-on none
+          dotnet "$tool" compare before.json after.json --output review.md --fail-on review
+      - name: Publish review summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f review.md ]; then
+            cat review.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload snapshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csharp-ast-review
+          path: |
+            before.json
+            after.json
+            review.md
+            review.svg
+            review.html
+          if-no-files-found: warn
