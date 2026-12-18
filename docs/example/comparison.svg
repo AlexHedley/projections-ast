@@ -1,0 +1,161 @@
+<svg viewBox="0 0 1280 1002" width="1280" height="1002" role="img" aria-labelledby="title description" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">C# AST change projection</title>
+  <desc id="description">Side-by-side C# declaration comparison. Colors and labels indicate contract risks, changes, additions, removals, and unchanged declarations.</desc>
+  <style>text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #202b3d; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; fill: #53647b; }
+.title { font-size: 30px; font-weight: 750; }
+.subtitle { font-size: 14px; fill: #53647b; }
+.heading { font-size: 17px; font-weight: 700; }
+.file { font-size: 16px; font-weight: 700; }
+.name { font-size: 14px; font-weight: 700; }
+.signature { font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #405168; }
+.detail { font-size: 12px; fill: #53647b; }
+.badge { font-size: 11px; font-weight: 750; letter-spacing: .3px; }</style>
+  <rect x="0" y="0" width="1280" height="1002" rx="0" fill="#f5f7fb" stroke="none" />
+  <text x="32" y="38" class="eyebrow">AST CHANGE PROJECTION</text>
+  <text x="32" y="76" class="title">Review the structure, not just the diff</text>
+  <text x="32" y="102" class="subtitle">Syntax-based review signals; not proof of behavioral equivalence. Run builds and tests.</text>
+  <rect x="32" y="123" width="180" height="39" rx="8" fill="#fde8e8" stroke="none" />
+  <text x="44" y="148" class="badge" style="fill:#a32525">2  CONTRACT RISK</text>
+  <rect x="224" y="123" width="180" height="39" rx="8" fill="#fff1d2" stroke="none" />
+  <text x="236" y="148" class="badge" style="fill:#8a5500">2  REVIEW</text>
+  <rect x="416" y="123" width="180" height="39" rx="8" fill="#e1f4eb" stroke="none" />
+  <text x="428" y="148" class="badge" style="fill:#126743">1  INFORMATIONAL</text>
+  <text x="32" y="213" class="heading">BEFORE</text>
+  <text x="664" y="213" class="heading">AFTER</text>
+  <text x="32" y="234" class="detail">Declarations matched by file and identity</text>
+  <text x="664" y="234" class="detail">Color and label describe the change</text>
+  <g>
+    <title>File AST changed; also check imports, directives, top-level code and declaration order.</title>
+    <rect x="32" y="254" width="584" height="45" rx="8" fill="#e8eef8" stroke="none" />
+    <text x="46" y="282" class="file">
+      <title>OrderService.cs</title>OrderService.cs</text>
+    <text x="481" y="282" class="detail">FILE CHANGED</text>
+  </g>
+  <g>
+    <title>File AST changed; also check imports, directives, top-level code and declaration order.</title>
+    <rect x="664" y="254" width="584" height="45" rx="8" fill="#e8eef8" stroke="none" />
+    <text x="678" y="282" class="file">
+      <title>OrderService.cs</title>OrderService.cs</text>
+    <text x="1113" y="282" class="detail">FILE CHANGED</text>
+  </g>
+  <rect x="32" y="312" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="32" y="312" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="46" y="323" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="53" y="337" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="181" y="337" class="name">
+    <title>Store.IOrderService</title>Store.IOrderService</text>
+  <text x="47" y="363" class="signature">
+    <title>public interface IOrderService { }</title>public interface IOrderService { }</text>
+  <text x="47" y="382" class="detail">InterfaceDeclaration  |  line 3</text>
+  <rect x="664" y="312" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="312" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="678" y="323" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="685" y="337" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="813" y="337" class="name">
+    <title>Store.IOrderService</title>Store.IOrderService</text>
+  <text x="679" y="363" class="signature">
+    <title>public interface IOrderService { }</title>public interface IOrderService { }</text>
+  <text x="679" y="382" class="detail">InterfaceDeclaration  |  line 3</text>
+  <text x="633" y="357" class="subtitle">&gt;</text>
+  <rect x="32" y="406" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="32" y="406" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="46" y="417" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="53" y="431" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="181" y="431" class="name">
+    <title>Store.IOrderService.CalculateTotal(:decimal)</title>Store.IOrderService.CalculateTotal(:decimal)</text>
+  <text x="47" y="457" class="signature">
+    <title>decimal CalculateTotal ( decimal subtotal )</title>decimal CalculateTotal ( decimal subtotal )</text>
+  <text x="47" y="476" class="detail">MethodDeclaration  |  line 5</text>
+  <rect x="664" y="406" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="406" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="678" y="417" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="685" y="431" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="813" y="431" class="name">
+    <title>Store.IOrderService.CalculateTotal(:decimal)</title>Store.IOrderService.CalculateTotal(:decimal)</text>
+  <text x="679" y="457" class="signature">
+    <title>decimal CalculateTotal ( decimal subtotal )</title>decimal CalculateTotal ( decimal subtotal )</text>
+  <text x="679" y="476" class="detail">MethodDeclaration  |  line 5</text>
+  <text x="633" y="451" class="subtitle">&gt;</text>
+  <rect x="32" y="500" width="584" height="82" rx="9" fill="#f9fafc" stroke="#dce3ed" stroke-dasharray="5 4" />
+  <text x="48" y="546" class="detail">Added in after</text>
+  <rect x="664" y="500" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="500" width="5" height="82" rx="2" fill="#a32525" stroke="none" />
+  <rect x="678" y="511" width="124" height="19" rx="5" fill="#fde8e8" stroke="none" />
+  <text x="685" y="525" class="badge" style="fill:#a32525">ADDED / RISK</text>
+  <text x="813" y="525" class="name">
+    <title>Store.IOrderService.CanCheckout(:decimal)</title>Store.IOrderService.CanCheckout(:decimal)</text>
+  <text x="679" y="551" class="signature">
+    <title>bool CanCheckout ( decimal subtotal )</title>bool CanCheckout ( decimal subtotal )</text>
+  <text x="679" y="570" class="detail">MethodDeclaration  |  line 6</text>
+  <text x="633" y="545" class="subtitle">&gt;</text>
+  <rect x="32" y="594" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="32" y="594" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="46" y="605" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="53" y="619" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="181" y="619" class="name">
+    <title>Store.OrderService</title>Store.OrderService</text>
+  <text x="47" y="645" class="signature">
+    <title>public sealed class OrderService : IOrderService { }</title>public sealed class OrderService : IOrderService { }</text>
+  <text x="47" y="664" class="detail">ClassDeclaration  |  line 8</text>
+  <rect x="664" y="594" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="594" width="5" height="82" rx="2" fill="#53647b" stroke="none" />
+  <rect x="678" y="605" width="124" height="19" rx="5" fill="#eef1f5" stroke="none" />
+  <text x="685" y="619" class="badge" style="fill:#53647b">UNCHANGED</text>
+  <text x="813" y="619" class="name">
+    <title>Store.OrderService</title>Store.OrderService</text>
+  <text x="679" y="645" class="signature">
+    <title>public sealed class OrderService : IOrderService { }</title>public sealed class OrderService : IOrderService { }</text>
+  <text x="679" y="664" class="detail">ClassDeclaration  |  line 9</text>
+  <text x="633" y="639" class="subtitle">&gt;</text>
+  <rect x="32" y="688" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="32" y="688" width="5" height="82" rx="2" fill="#8a5500" stroke="none" />
+  <rect x="46" y="699" width="124" height="19" rx="5" fill="#fff1d2" stroke="none" />
+  <text x="53" y="713" class="badge" style="fill:#8a5500">IMPLEMENTATION</text>
+  <text x="181" y="713" class="name">
+    <title>Store.OrderService.CalculateTotal(:decimal)</title>Store.OrderService.CalculateTotal(:decimal)</text>
+  <text x="47" y="739" class="signature">
+    <title>public decimal CalculateTotal ( decimal subtotal )</title>public decimal CalculateTotal ( decimal subtotal )</text>
+  <text x="47" y="758" class="detail">MethodDeclaration  |  line 12</text>
+  <rect x="664" y="688" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="688" width="5" height="82" rx="2" fill="#8a5500" stroke="none" />
+  <rect x="678" y="699" width="124" height="19" rx="5" fill="#fff1d2" stroke="none" />
+  <text x="685" y="713" class="badge" style="fill:#8a5500">IMPLEMENTATION</text>
+  <text x="813" y="713" class="name">
+    <title>Store.OrderService.CalculateTotal(:decimal)</title>Store.OrderService.CalculateTotal(:decimal)</text>
+  <text x="679" y="739" class="signature">
+    <title>public decimal CalculateTotal ( decimal subtotal )</title>public decimal CalculateTotal ( decimal subtotal )</text>
+  <text x="679" y="758" class="detail">MethodDeclaration  |  line 13</text>
+  <text x="633" y="733" class="subtitle">&gt;</text>
+  <rect x="32" y="782" width="584" height="82" rx="9" fill="#f9fafc" stroke="#dce3ed" stroke-dasharray="5 4" />
+  <text x="48" y="828" class="detail">Added in after</text>
+  <rect x="664" y="782" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="782" width="5" height="82" rx="2" fill="#126743" stroke="none" />
+  <rect x="678" y="793" width="124" height="19" rx="5" fill="#e1f4eb" stroke="none" />
+  <text x="685" y="807" class="badge" style="fill:#126743">ADDED</text>
+  <text x="813" y="807" class="name">
+    <title>Store.OrderService.CanCheckout(:decimal)</title>Store.OrderService.CanCheckout(:decimal)</text>
+  <text x="679" y="833" class="signature">
+    <title>public bool CanCheckout ( decimal subtotal )</title>public bool CanCheckout ( decimal subtotal )</text>
+  <text x="679" y="852" class="detail">MethodDeclaration  |  line 18</text>
+  <text x="633" y="827" class="subtitle">&gt;</text>
+  <rect x="32" y="876" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="32" y="876" width="5" height="82" rx="2" fill="#a32525" stroke="none" />
+  <rect x="46" y="887" width="124" height="19" rx="5" fill="#fde8e8" stroke="none" />
+  <text x="53" y="901" class="badge" style="fill:#a32525">CONTRACT RISK</text>
+  <text x="181" y="901" class="name">
+    <title>Store.OrderService.DiscountPercent</title>Store.OrderService.DiscountPercent</text>
+  <text x="47" y="927" class="signature">
+    <title>public int DiscountPercent { get set }</title>public int DiscountPercent { get set }</text>
+  <text x="47" y="946" class="detail">PropertyDeclaration  |  line 10</text>
+  <rect x="664" y="876" width="584" height="82" rx="9" fill="#ffffff" stroke="#dce3ed" />
+  <rect x="664" y="876" width="5" height="82" rx="2" fill="#a32525" stroke="none" />
+  <rect x="678" y="887" width="124" height="19" rx="5" fill="#fde8e8" stroke="none" />
+  <text x="685" y="901" class="badge" style="fill:#a32525">CONTRACT RISK</text>
+  <text x="813" y="901" class="name">
+    <title>Store.OrderService.DiscountPercent</title>Store.OrderService.DiscountPercent</text>
+  <text x="679" y="927" class="signature">
+    <title>public decimal DiscountPercent { get set }</title>public decimal DiscountPercent { get set }</text>
+  <text x="679" y="946" class="detail">PropertyDeclaration  |  line 11</text>
+  <text x="633" y="921" class="subtitle">&gt;</text>
+</svg>

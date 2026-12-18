@@ -1,0 +1,65 @@
+name: C# AST projection
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Pin a version that has been published to NuGet.org.
+  AST_TOOL_VERSION: 0.1.0
+
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out base revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+      - name: Check out head revision
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install published tool
+        shell: bash
+        run: |
+          dotnet tool install Projections.Ast --version "$AST_TOOL_VERSION" \
+            --tool-path "$RUNNER_TEMP/ast-tool" --source https://api.nuget.org/v3/index.json
+      - name: Create snapshots and projections
+        shell: bash
+        run: |
+          mkdir -p projection
+          tool="$RUNNER_TEMP/ast-tool/projections-ast"
+          "$tool" snapshot before projection/before.json
+          "$tool" snapshot after projection/after.json
+          "$tool" compare projection/before.json projection/after.json --format html --output projection/review.html --fail-on none
+          "$tool" compare projection/before.json projection/after.json --format svg --output projection/review.svg --fail-on none
+          "$tool" compare projection/before.json projection/after.json --output projection/review.md --fail-on none
+          for revision in before after; do
+            python3 -c 'import json, os, sys; print(json.dumps({"protocolVersion": 0, "repository": {"root": os.path.join(os.environ["GITHUB_WORKSPACE"], sys.argv[1]), "mode": "in-place"}}))' "$revision" \
+              | "$tool" extract > "projection/$revision.graph.json"
+          done
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f projection/review.md ]; then
+            cat projection/review.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload projection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csharp-ast-projection
+          path: projection/
+          if-no-files-found: warn
