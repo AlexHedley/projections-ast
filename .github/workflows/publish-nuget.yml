@@ -99,7 +99,7 @@ jobs:
           path: artifacts/packages
       - name: Validate publisher configuration
         env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
+          NUGET_USER: ${{ secrets.NUGET_USER }}
         shell: bash
         run: |
           if [ -z "$NUGET_USER" ]; then
@@ -110,7 +110,7 @@ jobs:
         id: login
         uses: NuGet/login@v1
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: ${{ secrets.NUGET_USER }}
       - name: Publish tool
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
