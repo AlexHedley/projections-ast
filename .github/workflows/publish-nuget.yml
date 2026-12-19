@@ -76,7 +76,7 @@ jobs:
           "$tool" snapshot docs/example/after "$RUNNER_TEMP/after.json"
           "$tool" compare "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --format html --output "$RUNNER_TEMP/review.html" --fail-on none
           grep -q 'data-mode="swipe"' "$RUNNER_TEMP/review.html"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: artifacts/packages/*.nupkg
