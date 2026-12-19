@@ -3,9 +3,19 @@ name: Publish .NET tool to NuGet
 on:
   release:
     types: [published]
+  # workflow_dispatch:
+  #   inputs:
+  #     version:
+  #       description: 'Package SemVer without v, for example 0.1.0 or 0.2.0-rc.1'
+  #       required: true
+  #       type: string
 
 permissions:
   contents: read
+
+concurrency:
+  group: nuget-publish
+  cancel-in-progress: false
 
 jobs:
   package:
@@ -13,17 +23,18 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name }}
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Validate release version
         id: version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          # VERSION: ${{ inputs.version }}
         shell: bash
         run: |
           if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
@@ -31,6 +42,18 @@ jobs:
             exit 1
           fi
           echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+          # [[ "$GITHUB_REF" == refs/heads/main ]] || { echo "::error::Publish from main only"; exit 1; }
+          # pattern='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+)(\.[0-9A-Za-z-]+)*)?$'
+          # [[ "$VERSION" =~ $pattern ]] || { echo "::error::Invalid package version"; exit 1; }
+          # if [[ "$VERSION" == *-* ]]; then
+          #   IFS=. read -ra identifiers <<< "${VERSION#*-}"
+          #   for identifier in "${identifiers[@]}"; do
+          #     if [[ "$identifier" =~ ^[0-9]+$ && "$identifier" =~ ^0[0-9]+$ ]]; then
+          #       echo "::error::Numeric prerelease identifiers cannot have leading zeroes"
+          #       exit 1
+          #     fi
+          #   done
+          # fi
       - name: Test
         run: dotnet test Projections.Ast.slnx --configuration Release
         working-directory: src
@@ -67,10 +90,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: nuget-package
           path: artifacts/packages
